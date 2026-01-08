@@ -13,6 +13,7 @@ public enum SessionAssetType: String {
     case none
     case hdVideo = "WWDCSessionAssetTypeHDVideo"
     case sdVideo = "WWDCSessionAssetTypeSDVideo"
+    case downloadHLSVideo = "WWDCSessionAssetTypeDownloadHLSVideo"
     case image = "WWDCSessionAssetTypeShelfImage"
     case slides = "WWDCSessionAssetTypeSlidesPDF"
     case streamingVideo = "WWDCSessionAssetTypeStreamingVideo"
@@ -23,14 +24,7 @@ public enum SessionAssetType: String {
 /// Session assets are resources associated with sessions, like videos, PDFs and useful links
 public class SessionAsset: Object, Decodable {
 
-    /// The type of asset:
-    ///
-    /// - WWDCSessionAssetTypeHDVideo
-    /// - WWDCSessionAssetTypeSDVideo
-    /// - WWDCSessionAssetTypeShelfImage
-    /// - WWDCSessionAssetTypeSlidesPDF
-    /// - WWDCSessionAssetTypeStreamingVideo
-    /// - WWDCSessionAssetTypeWebpageURL
+    /// The type of asset.
     @objc internal dynamic var rawAssetType = "" {
         didSet {
             identifier = generateIdentifier()
@@ -75,14 +69,6 @@ public class SessionAsset: Object, Decodable {
 
     public override class func primaryKey() -> String? {
         return "identifier"
-    }
-
-    func merge(with other: SessionAsset, in realm: Realm) {
-        assert(other.remoteURL == remoteURL, "Can't merge two objects with different identifiers!")
-
-        year = other.year
-        sessionId = other.sessionId
-        relativeLocalURL = other.relativeLocalURL
     }
 
     public func generateIdentifier() -> String {

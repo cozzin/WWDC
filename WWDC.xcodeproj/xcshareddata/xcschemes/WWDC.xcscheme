@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1430"
+   LastUpgradeVersion = "1640"
    version = "1.8">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -88,6 +88,10 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
+            argument = "-WWDCDisableUILog YES"
+            isEnabled = "YES">
+         </CommandLineArgument>
+         <CommandLineArgument
             argument = "--force-transcript-update"
             isEnabled = "NO">
          </CommandLineArgument>
@@ -100,7 +104,7 @@
             isEnabled = "NO">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "--delorean 2018-06-07&apos;T&apos;12:00:00-06:00"
+            argument = "--delorean 2023-06-07&apos;T&apos;12:00:00-06:00"
             isEnabled = "NO">
          </CommandLineArgument>
       </CommandLineArguments>

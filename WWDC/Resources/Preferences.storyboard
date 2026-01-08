@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="23504"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--General Preferences View Controller-->
+        <scene sceneID="LoD-1q-ewc">
+            <objects>
+                <viewController storyboardIdentifier="GeneralPreferencesViewController" id="9dt-pe-Bsa" customClass="GeneralPreferencesViewController" customModule="WWDC" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" id="scn-7e-mlv">
+                        <rect key="frame" x="0.0" y="0.0" width="650" height="470"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <subviews>
+                            <box verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="oXs-gK-eLO">
+                                <rect key="frame" x="39" y="346" width="611" height="5"/>
+                            </box>
+                            <box verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="OZk-0e-tyQ">
+                                <rect key="frame" x="39" y="255" width="611" height="5"/>
+                            </box>
+                            <box verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="gSp-wk-rap">
+                                <rect key="frame" x="39" y="194" width="611" height="5"/>
+                            </box>
+                            <stackView distribution="fill" orientation="vertical" alignment="leading" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="N9Z-iX-jvK">
+                                <rect key="frame" x="202" y="277" width="161" height="52"/>
+                                <subviews>
+                                    <stackView distribution="fill" orientation="horizontal" alignment="baseline" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aFN-Kq-0II">
+                                        <rect key="frame" x="0.0" y="30" width="161" height="22"/>
+                                        <subviews>
+                                            <switch horizontalHuggingPriority="750" verticalHuggingPriority="750" baseWritingDirection="leftToRight" alignment="left" translatesAutoresizingMaskIntoConstraints="NO" id="sOP-i9-bwk">
+                                                <rect key="frame" x="-2" y="-2" width="42" height="25"/>
+                                                <connections>
+                                                    <action selector="searchInBookmarksSwitchAction:" target="9dt-pe-Bsa" id="WmO-OY-EQO"/>
+                                                </connections>
+                                            </switch>
+                                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="gpY-Ee-hHn">
+                                                <rect key="frame" x="44" y="6" width="119" height="16"/>
+                                                <string key="toolTip">When searching in the schedule or videos tab, the search results will include any session where any of its bookmarks contains the searched phrase</string>
+                                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Include bookmarks" id="KyF-jf-5DT">
+                                                    <font key="font" metaFont="system"/>
+                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                                </textFieldCell>
+                                            </textField>
+                                        </subviews>
+                                        <visibilityPriorities>
+                                            <integer value="1000"/>
+                                            <integer value="1000"/>
+                                        </visibilityPriorities>
+                                        <customSpacing>
+                                            <real value="3.4028234663852886e+38"/>
+                                            <real value="3.4028234663852886e+38"/>
+                                        </customSpacing>
+                                    </stackView>
+                                    <stackView distribution="fill" orientation="horizontal" alignment="baseline" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="TzG-9o-oNc">
+                                        <rect key="frame" x="0.0" y="0.0" width="159" height="22"/>
+                                        <subviews>
+                                            <switch horizontalHuggingPriority="750" verticalHuggingPriority="750" baseWritingDirection="leftToRight" alignment="left" translatesAutoresizingMaskIntoConstraints="NO" id="htV-Uf-tO7">
+                                                <rect key="frame" x="-2" y="-2" width="42" height="25"/>
+                                                <connections>
+                                                    <action selector="searchInTranscriptsSwitchAction:" target="9dt-pe-Bsa" id="1Sn-wi-tjw"/>
+                                                </connections>
+                                            </switch>
+                                            <textField toolTip="When searching in the videos tab, the search results will include any session where the transcript contains the searched phrase" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="X7h-FH-GQx">
+                                                <rect key="frame" x="44" y="6" width="117" height="16"/>
+                                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Include transcripts" id="ZmW-Hz-3Wv">
+                                                    <font key="font" metaFont="system"/>
+                                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                                </textFieldCell>
+                                            </textField>
+                                        </subviews>
+                                        <visibilityPriorities>
+                                            <integer value="1000"/>
+                                            <integer value="1000"/>
+                                        </visibilityPriorities>
+                                        <customSpacing>
+                                            <real value="3.4028234663852886e+38"/>
+                                            <real value="3.4028234663852886e+38"/>
+                                        </customSpacing>
+                                    </stackView>
+                                </subviews>
+                                <visibilityPriorities>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                </visibilityPriorities>
+                                <customSpacing>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                </customSpacing>
+                            </stackView>
+                            <textField toolTip="The schedule and videos will be automatically refreshed every five minutes (useful during WWDC week)" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Yew-yF-ZWD">
+                                <rect key="frame" x="146" y="315" width="50" height="16"/>
+                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Search:" id="fto-X6-Q8v">
+                                    <font key="font" metaFont="system"/>
+                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                            <stackView distribution="fill" orientation="horizontal" alignment="baseline" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="GJT-d9-qvO">
+                                <rect key="frame" x="202" y="216" width="297" height="22"/>
+                                <subviews>
+                                    <switch horizontalHuggingPriority="750" verticalHuggingPriority="750" baseWritingDirection="leftToRight" alignment="left" translatesAutoresizingMaskIntoConstraints="NO" id="Xvh-jU-3qW">
+                                        <rect key="frame" x="-2" y="-2" width="42" height="25"/>
+                                        <connections>
+                                            <action selector="refreshPeriodicallySwitchAction:" target="9dt-pe-Bsa" id="HXi-lZ-v4e"/>
+                                        </connections>
+                                    </switch>
+                                    <textField toolTip="The schedule and videos will be automatically refreshed every five minutes (useful during WWDC week)" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="TGp-6Z-M3P">
+                                        <rect key="frame" x="44" y="6" width="255" height="16"/>
+                                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Refresh Schedule and Videos periodically" id="IAy-ez-t4U">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                </subviews>
+                                <visibilityPriorities>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                </visibilityPriorities>
+                                <customSpacing>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                </customSpacing>
+                            </stackView>
+                            <textField toolTip="The schedule and videos will be automatically refreshed every five minutes (useful during WWDC week)" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="YmL-o7-wzA">
+                                <rect key="frame" x="79" y="427" width="117" height="16"/>
+                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Downloads Folder:" id="wBE-cT-TAg">
+                                    <font key="font" metaFont="system"/>
+                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                            <stackView distribution="fill" orientation="vertical" alignment="leading" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jme-OU-7GG">
+                                <rect key="frame" x="202" y="369" width="258" height="72"/>
+                                <subviews>
+                                    <textField toolTip="The schedule and videos will be automatically refreshed every five minutes (useful during WWDC week)" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="eKi-p7-aRV">
+                                        <rect key="frame" x="-2" y="58" width="154" height="14"/>
+                                        <textFieldCell key="cell" lineBreakMode="truncatingMiddle" sendsActionOnEndEditing="YES" alignment="left" title="/Users/inside/Movies/WWDC" id="IRs-Ob-UjV">
+                                            <font key="font" metaFont="label" size="11"/>
+                                            <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                    <stackView distribution="fill" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9eP-at-INJ">
+                                        <rect key="frame" x="0.0" y="30" width="201" height="20"/>
+                                        <subviews>
+                                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="zMH-NN-9R2">
+                                                <rect key="frame" x="-7" y="-7" width="130" height="32"/>
+                                                <buttonCell key="cell" type="push" title="Reveal in Finder" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="dNU-EY-RIE">
+                                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                                    <font key="font" metaFont="system"/>
+                                                </buttonCell>
+                                                <connections>
+                                                    <action selector="revealDownloadsFolderInFinder:" target="9dt-pe-Bsa" id="AoO-dL-uKP"/>
+                                                </connections>
+                                            </button>
+                                            <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="3wU-sv-Hfb">
+                                                <rect key="frame" x="117" y="-7" width="91" height="32"/>
+                                                <buttonCell key="cell" type="push" title="Change…" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="58d-Kc-Zja">
+                                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                                    <font key="font" metaFont="system"/>
+                                                </buttonCell>
+                                                <connections>
+                                                    <action selector="selectDownloadsFolder:" target="9dt-pe-Bsa" id="Gmq-rY-I9y"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <visibilityPriorities>
+                                            <integer value="1000"/>
+                                            <integer value="1000"/>
+                                        </visibilityPriorities>
+                                        <customSpacing>
+                                            <real value="3.4028234663852886e+38"/>
+                                            <real value="3.4028234663852886e+38"/>
+                                        </customSpacing>
+                                    </stackView>
+                                    <stackView distribution="fill" orientation="horizontal" alignment="baseline" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="o3L-5m-ayy">
+                                        <rect key="frame" x="0.0" y="0.0" width="258" height="22"/>
+                                        <subviews>
+                                            <switch horizontalHuggingPriority="750" verticalHuggingPriority="750" baseWritingDirection="leftToRight" alignment="left" translatesAutoresizingMaskIntoConstraints="NO" id="pZ1-7t-Dmm">
+                                                <rect key="frame" x="-2" y="-2" width="42" height="25"/>
+                                                <connections>
+                                                    <action selector="preferHLSDownloadsSwitchAction:" target="9dt-pe-Bsa" id="152-N9-v01"/>
+                                                </connections>
+                                            </switch>
+                                            <stackView distribution="fill" orientation="horizontal" alignment="firstBaseline" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Gkn-cy-bDG">
+                                                <rect key="frame" x="46" y="5" width="212" height="17"/>
+                                                <subviews>
+                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Wbz-zD-dxx">
+                                                        <rect key="frame" x="-2" y="1" width="192" height="16"/>
+                                                        <string key="toolTip">When searching in the schedule or videos tab, the search results will include any session where any of its bookmarks contains the searched phrase</string>
+                                                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Download videos with subtitles" id="c7o-MT-MuG">
+                                                            <font key="font" metaFont="system"/>
+                                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                                        </textFieldCell>
+                                                    </textField>
+                                                    <button horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="dJn-RA-ocR">
+                                                        <rect key="frame" x="195" y="-2" width="18" height="19"/>
+                                                        <buttonCell key="cell" type="help" bezelStyle="helpButton" alignment="center" controlSize="small" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="AdL-BV-cBJ">
+                                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                                            <font key="font" metaFont="smallSystem"/>
+                                                        </buttonCell>
+                                                        <connections>
+                                                            <segue destination="R0D-EJ-5W6" kind="popover" popoverAnchorView="dJn-RA-ocR" popoverBehavior="t" preferredEdge="minY" id="N8e-iD-b6e"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
+                                                <visibilityPriorities>
+                                                    <integer value="1000"/>
+                                                    <integer value="1000"/>
+                                                </visibilityPriorities>
+                                                <customSpacing>
+                                                    <real value="3.4028234663852886e+38"/>
+                                                    <real value="3.4028234663852886e+38"/>
+                                                </customSpacing>
+                                            </stackView>
+                                        </subviews>
+                                        <visibilityPriorities>
+                                            <integer value="1000"/>
+                                            <integer value="1000"/>
+                                        </visibilityPriorities>
+                                        <customSpacing>
+                                            <real value="3.4028234663852886e+38"/>
+                                            <real value="3.4028234663852886e+38"/>
+                                        </customSpacing>
+                                    </stackView>
+                                </subviews>
+                                <visibilityPriorities>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                </visibilityPriorities>
+                                <customSpacing>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                </customSpacing>
+                            </stackView>
+                            <stackView distribution="fill" orientation="horizontal" alignment="baseline" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="qFd-RS-NUX">
+                                <rect key="frame" x="202" y="152" width="180" height="22"/>
+                                <subviews>
+                                    <switch horizontalHuggingPriority="750" verticalHuggingPriority="750" baseWritingDirection="leftToRight" alignment="left" translatesAutoresizingMaskIntoConstraints="NO" id="SF8-ZN-I8k">
+                                        <rect key="frame" x="-2" y="-2" width="42" height="25"/>
+                                        <connections>
+                                            <action selector="enableUserDataSyncSwitchAction:" target="9dt-pe-Bsa" id="dy9-Tg-Ibu"/>
+                                        </connections>
+                                    </switch>
+                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="goO-DA-n9P">
+                                        <rect key="frame" x="44" y="6" width="138" height="16"/>
+                                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Enable iCloud syncing" id="CQw-ur-pVI">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                </subviews>
+                                <visibilityPriorities>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                </visibilityPriorities>
+                                <customSpacing>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                </customSpacing>
+                            </stackView>
+                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="T2X-gb-6tZ">
+                                <rect key="frame" x="246" y="116" width="344" height="28"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="340" id="0Xp-88-sJv"/>
+                                </constraints>
+                                <textFieldCell key="cell" sendsActionOnEndEditing="YES" title="Your favorites, bookmarks and session progress will be synced between all of your Macs logged in to the same iCloud account." id="Mu7-TB-FID">
+                                    <font key="font" metaFont="label" size="11"/>
+                                    <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                            <box horizontalHuggingPriority="248" verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="CVJ-g8-K90">
+                                <rect key="frame" x="39" y="94" width="611" height="5"/>
+                            </box>
+                            <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="4" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5e8-zi-7Hw">
+                                <rect key="frame" x="380" y="56" width="102" height="20"/>
+                                <subviews>
+                                    <popUpButton verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Mw6-7C-nEg">
+                                        <rect key="frame" x="-3" y="-4" width="39" height="25"/>
+                                        <popUpButtonCell key="cell" type="push" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" id="3TL-Q0-crQ">
+                                            <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="message"/>
+                                            <menu key="menu" id="qLZ-Pj-guD"/>
+                                        </popUpButtonCell>
+                                        <connections>
+                                            <action selector="transcriptLanguagesPopUpAction:" target="9dt-pe-Bsa" id="HUE-Aa-T2M"/>
+                                        </connections>
+                                    </popUpButton>
+                                    <progressIndicator hidden="YES" wantsLayer="YES" maxValue="100" indeterminate="YES" controlSize="small" style="spinning" translatesAutoresizingMaskIntoConstraints="NO" id="RNs-XG-tCh">
+                                        <rect key="frame" x="0.0" y="4" width="16" height="16"/>
+                                    </progressIndicator>
+                                    <progressIndicator wantsLayer="YES" maxValue="1" controlSize="small" style="spinning" translatesAutoresizingMaskIntoConstraints="NO" id="Ume-78-MMk">
+                                        <rect key="frame" x="36" y="2" width="16" height="16"/>
+                                    </progressIndicator>
+                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="WMk-16-lJl">
+                                        <rect key="frame" x="54" y="5" width="50" height="11"/>
+                                        <textFieldCell key="cell" lineBreakMode="clipping" title="Indexing..." id="eTm-sb-EiG">
+                                            <font key="font" metaFont="label" size="9"/>
+                                            <color key="textColor" name="tertiaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                </subviews>
+                                <visibilityPriorities>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                </visibilityPriorities>
+                                <customSpacing>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                </customSpacing>
+                            </stackView>
+                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="hK9-wv-pXK">
+                                <rect key="frame" x="246" y="58" width="128" height="16"/>
+                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Transcript language:" id="sYf-Uq-UWl">
+                                    <font key="font" metaFont="system"/>
+                                    <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                            <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Gny-ev-Via">
+                                <rect key="frame" x="246" y="20" width="344" height="28"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="340" id="7tV-eK-eZz"/>
+                                </constraints>
+                                <textFieldCell key="cell" sendsActionOnEndEditing="YES" title="Note: many sessions are not available in all languages. English transcripts will be used as a fallback for those sessions." id="HNt-cP-Zvn">
+                                    <font key="font" metaFont="label" size="11"/>
+                                    <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="qFd-RS-NUX" firstAttribute="leading" secondItem="GJT-d9-qvO" secondAttribute="leading" id="2BP-tN-FzK"/>
+                            <constraint firstItem="qFd-RS-NUX" firstAttribute="top" secondItem="gSp-wk-rap" secondAttribute="bottom" constant="22" id="2DO-G0-bu9"/>
+                            <constraint firstItem="GJT-d9-qvO" firstAttribute="top" secondItem="OZk-0e-tyQ" secondAttribute="bottom" constant="19" id="2cx-UY-wAn"/>
+                            <constraint firstItem="T2X-gb-6tZ" firstAttribute="leading" secondItem="goO-DA-n9P" secondAttribute="leading" id="4KP-NV-SPr"/>
+                            <constraint firstItem="oXs-gK-eLO" firstAttribute="top" secondItem="jme-OU-7GG" secondAttribute="bottom" constant="20" id="4QJ-hT-eOL"/>
+                            <constraint firstItem="OZk-0e-tyQ" firstAttribute="top" secondItem="N9Z-iX-jvK" secondAttribute="bottom" constant="19" id="AhL-at-kXx"/>
+                            <constraint firstItem="hK9-wv-pXK" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="scn-7e-mlv" secondAttribute="leading" constant="20" symbolic="YES" id="DJL-Fq-lsn"/>
+                            <constraint firstItem="oXs-gK-eLO" firstAttribute="leading" secondItem="scn-7e-mlv" secondAttribute="leading" constant="39" id="EjV-FM-lh2"/>
+                            <constraint firstItem="gSp-wk-rap" firstAttribute="leading" secondItem="scn-7e-mlv" secondAttribute="leading" constant="39" id="F8V-gE-mGP"/>
+                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="5e8-zi-7Hw" secondAttribute="trailing" constant="20" symbolic="YES" id="FWl-xd-1Nz"/>
+                            <constraint firstAttribute="trailing" secondItem="CVJ-g8-K90" secondAttribute="trailing" id="FwU-SE-O4x"/>
+                            <constraint firstItem="hK9-wv-pXK" firstAttribute="leading" secondItem="goO-DA-n9P" secondAttribute="leading" id="Hk3-t3-HrJ"/>
+                            <constraint firstItem="jme-OU-7GG" firstAttribute="leading" secondItem="YmL-o7-wzA" secondAttribute="trailing" constant="8" id="I77-eJ-dPD"/>
+                            <constraint firstItem="Gny-ev-Via" firstAttribute="top" secondItem="hK9-wv-pXK" secondAttribute="bottom" constant="10" id="KGt-tt-HA3"/>
+                            <constraint firstItem="OZk-0e-tyQ" firstAttribute="leading" secondItem="scn-7e-mlv" secondAttribute="leading" constant="39" id="KTG-p7-qfO"/>
+                            <constraint firstItem="5e8-zi-7Hw" firstAttribute="centerY" secondItem="hK9-wv-pXK" secondAttribute="centerY" id="NqN-ga-JNh"/>
+                            <constraint firstAttribute="trailing" secondItem="gSp-wk-rap" secondAttribute="trailing" id="P0a-0m-Exf"/>
+                            <constraint firstItem="CVJ-g8-K90" firstAttribute="leading" secondItem="scn-7e-mlv" secondAttribute="leading" constant="39" id="RDm-xF-21P"/>
+                            <constraint firstItem="5e8-zi-7Hw" firstAttribute="leading" secondItem="hK9-wv-pXK" secondAttribute="trailing" constant="8" id="RE6-jW-3pf"/>
+                            <constraint firstAttribute="trailing" secondItem="oXs-gK-eLO" secondAttribute="trailing" id="Rdl-QD-D5J"/>
+                            <constraint firstItem="N9Z-iX-jvK" firstAttribute="top" secondItem="oXs-gK-eLO" secondAttribute="bottom" constant="19" id="TXJ-us-Fqg"/>
+                            <constraint firstItem="T2X-gb-6tZ" firstAttribute="top" secondItem="qFd-RS-NUX" secondAttribute="bottom" constant="8" id="We3-Jx-DKs"/>
+                            <constraint firstAttribute="trailing" secondItem="OZk-0e-tyQ" secondAttribute="trailing" id="XjQ-NC-K2O"/>
+                            <constraint firstItem="Yew-yF-ZWD" firstAttribute="trailing" secondItem="YmL-o7-wzA" secondAttribute="trailing" id="Y8B-RI-3h4"/>
+                            <constraint firstItem="gSp-wk-rap" firstAttribute="top" secondItem="GJT-d9-qvO" secondAttribute="bottom" constant="19" id="YEj-fP-BPe"/>
+                            <constraint firstItem="jme-OU-7GG" firstAttribute="top" secondItem="scn-7e-mlv" secondAttribute="top" constant="29" placeholder="YES" id="YsL-oL-7FX"/>
+                            <constraint firstItem="YmL-o7-wzA" firstAttribute="top" secondItem="jme-OU-7GG" secondAttribute="top" constant="-2" id="cfW-zf-bJk"/>
+                            <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="Gny-ev-Via" secondAttribute="bottom" constant="20" symbolic="YES" id="ekP-Wn-wjY"/>
+                            <constraint firstItem="Yew-yF-ZWD" firstAttribute="top" secondItem="N9Z-iX-jvK" secondAttribute="top" constant="-2" id="fxi-jB-18m"/>
+                            <constraint firstItem="Gny-ev-Via" firstAttribute="leading" secondItem="hK9-wv-pXK" secondAttribute="leading" id="iYw-09-ycg"/>
+                            <constraint firstItem="GJT-d9-qvO" firstAttribute="leading" secondItem="N9Z-iX-jvK" secondAttribute="leading" id="nXM-1D-bSD"/>
+                            <constraint firstItem="N9Z-iX-jvK" firstAttribute="leading" secondItem="jme-OU-7GG" secondAttribute="leading" id="pGf-PU-WzS"/>
+                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Gny-ev-Via" secondAttribute="trailing" constant="20" symbolic="YES" id="q46-sR-DbM"/>
+                            <constraint firstItem="hK9-wv-pXK" firstAttribute="top" secondItem="CVJ-g8-K90" secondAttribute="bottom" constant="22" id="sll-td-8hH"/>
+                            <constraint firstAttribute="trailing" secondItem="jme-OU-7GG" secondAttribute="trailing" constant="190" id="tyN-cS-DJP"/>
+                            <constraint firstItem="CVJ-g8-K90" firstAttribute="top" secondItem="T2X-gb-6tZ" secondAttribute="bottom" constant="19" id="vsv-9y-kDh"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="dividerA" destination="oXs-gK-eLO" id="yET-QZ-ukS"/>
+                        <outlet property="dividerB" destination="OZk-0e-tyQ" id="bqR-GF-4P2"/>
+                        <outlet property="dividerC" destination="gSp-wk-rap" id="Ywu-do-H09"/>
+                        <outlet property="dividerE" destination="CVJ-g8-K90" id="8h3-59-qZK"/>
+                        <outlet property="downloadsFolderIntroLabel" destination="YmL-o7-wzA" id="qdP-fS-wMy"/>
+                        <outlet property="downloadsFolderLabel" destination="eKi-p7-aRV" id="9xi-lk-ZjI"/>
+                        <outlet property="downloadsStackView" destination="jme-OU-7GG" id="sIY-CY-bkM"/>
+                        <outlet property="enableUserDataSyncLabel" destination="goO-DA-n9P" id="juP-k6-qjZ"/>
+                        <outlet property="enableUserDataSyncSwitch" destination="SF8-ZN-I8k" id="e7r-tv-jPV"/>
+                        <outlet property="includeBookmarksLabel" destination="gpY-Ee-hHn" id="Zik-id-1dy"/>
+                        <outlet property="includeTranscriptsLabel" destination="X7h-FH-GQx" id="rkK-EW-ECi"/>
+                        <outlet property="indexingLabel" destination="WMk-16-lJl" id="waO-NK-prs"/>
+                        <outlet property="indexingProgressIndicator" destination="Ume-78-MMk" id="EEh-uS-gzE"/>
+                        <outlet property="languagesDescriptionLabel" destination="Gny-ev-Via" id="IxK-qS-Zfi"/>
+                        <outlet property="loadingLanguagesSpinner" destination="RNs-XG-tCh" id="ZRc-UD-eQe"/>
+                        <outlet property="preferHLSDownloadsLabel" destination="Wbz-zD-dxx" id="SjS-un-Prn"/>
+                        <outlet property="preferHLSDownloadsSwitch" destination="pZ1-7t-Dmm" id="Khi-rn-5QE"/>
+                        <outlet property="refreshAutomaticallyLabel" destination="TGp-6Z-M3P" id="l1E-Qe-TR7"/>
+                        <outlet property="refreshPeriodicallySwitch" destination="Xvh-jU-3qW" id="eOg-ec-EyX"/>
+                        <outlet property="searchInBookmarksSwitch" destination="sOP-i9-bwk" id="E40-hF-7eO"/>
+                        <outlet property="searchInTranscriptsSwitch" destination="htV-Uf-tO7" id="Qex-DE-Obs"/>
+                        <outlet property="searchIntroLabel" destination="Yew-yF-ZWD" id="H8v-C2-qfe"/>
+                        <outlet property="syncDescriptionLabel" destination="T2X-gb-6tZ" id="wY7-Jg-NoM"/>
+                        <outlet property="transcriptLanguagesPopUp" destination="Mw6-7C-nEg" id="Wdc-aX-9ho"/>
+                    </connections>
+                </viewController>
+                <customObject id="Cjz-NA-wrV" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="56" y="193"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="prk-F0-26q">
+            <objects>
+                <viewController id="R0D-EJ-5W6" sceneMemberID="viewController">
+                    <view key="view" id="xF3-QM-w7Z">
+                        <rect key="frame" x="0.0" y="0.0" width="450" height="200"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <subviews>
+                            <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="wN9-vw-rdh">
+                                <rect key="frame" x="18" y="20" width="414" height="160"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="410" id="7QR-lx-5J2"/>
+                                </constraints>
+                                <textFieldCell key="cell" selectable="YES" id="iXM-dO-dg2">
+                                    <font key="font" usesAppearanceFont="YES"/>
+                                    <string key="title">With this option enabled, the app will download the HLS version of the videos for offline playback. The HLS version includes all subtitles, but it has some downsides when compared to the regular HD download version that's used when this option is disabled. Downsides of the HLS version include slower seek performance and the inability to export clips from downloaded videos.
+
+This setting only applies to new downloads, any videos that have already been downloaded will remain. You can download the new version by deleting and re-downloading videos.</string>
+                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                        </subviews>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="wN9-vw-rdh" secondAttribute="trailing" constant="20" symbolic="YES" id="d6c-5q-xrN"/>
+                            <constraint firstItem="wN9-vw-rdh" firstAttribute="leading" secondItem="xF3-QM-w7Z" secondAttribute="leading" constant="20" symbolic="YES" id="fh3-rH-5AZ"/>
+                            <constraint firstItem="wN9-vw-rdh" firstAttribute="top" secondItem="xF3-QM-w7Z" secondAttribute="top" constant="20" symbolic="YES" id="prk-tl-U8E"/>
+                            <constraint firstAttribute="bottom" secondItem="wN9-vw-rdh" secondAttribute="bottom" constant="20" symbolic="YES" id="vpt-8v-yXp"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <customObject id="1bR-Sr-Hix" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="217" y="838"/>
+        </scene>
+        <!--Playback Preferences View Controller-->
+        <scene sceneID="Lp0-ua-x0G">
+            <objects>
+                <viewController storyboardIdentifier="PlaybackPreferencesViewController" id="CaZ-mY-PLo" customClass="PlaybackPreferencesViewController" customModule="WWDC" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" id="5hl-wi-FfU">
+                        <rect key="frame" x="0.0" y="0.0" width="650" height="425"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <subviews>
+                            <box verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="jzw-u5-Zjs">
+                                <rect key="frame" x="39" y="359" width="611" height="5"/>
+                            </box>
+                            <stackView distribution="fill" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="EB1-cz-f3w">
+                                <rect key="frame" x="242" y="381" width="104" height="22"/>
+                                <subviews>
+                                    <switch horizontalHuggingPriority="750" verticalHuggingPriority="750" baseWritingDirection="leftToRight" alignment="left" translatesAutoresizingMaskIntoConstraints="NO" id="yfb-Pt-KGS">
+                                        <rect key="frame" x="-2" y="-2" width="42" height="25"/>
+                                        <connections>
+                                            <action selector="skipIntroSwitchAction:" target="CaZ-mY-PLo" id="avK-yg-ROZ"/>
+                                        </connections>
+                                    </switch>
+                                    <textField toolTip="The schedule and videos will be automatically refreshed every five minutes (useful during WWDC week)" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="0JU-UG-yGw">
+                                        <rect key="frame" x="44" y="6" width="62" height="16"/>
+                                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Skip intro" id="1mW-rE-4M7">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                </subviews>
+                                <visibilityPriorities>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                </visibilityPriorities>
+                                <customSpacing>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                </customSpacing>
+                            </stackView>
+                            <stackView distribution="fill" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="CYB-Js-nMq">
+                                <rect key="frame" x="242" y="326" width="203" height="16"/>
+                                <subviews>
+                                    <customView translatesAutoresizingMaskIntoConstraints="NO" id="ajg-bN-hdD" userLabel="Spacer">
+                                        <rect key="frame" x="0.0" y="6" width="38" height="10"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="10" id="bbi-sh-5BT"/>
+                                            <constraint firstAttribute="width" constant="38" id="sEa-ik-ThO"/>
+                                        </constraints>
+                                    </customView>
+                                    <textField toolTip="Skip back or forward in a video by this many seconds" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="UoG-II-Wca">
+                                        <rect key="frame" x="44" y="0.0" width="161" height="16"/>
+                                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Skip Back and Forward by" id="ube-bZ-s5h">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                </subviews>
+                                <visibilityPriorities>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                </visibilityPriorities>
+                                <customSpacing>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                </customSpacing>
+                            </stackView>
+                            <box horizontalHuggingPriority="248" verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="4tF-Jf-uRi">
+                                <rect key="frame" x="39" y="304" width="611" height="5"/>
+                            </box>
+                            <stackView distribution="fill" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MB9-co-AOw">
+                                <rect key="frame" x="242" y="265" width="254" height="22"/>
+                                <subviews>
+                                    <switch horizontalHuggingPriority="750" verticalHuggingPriority="750" baseWritingDirection="leftToRight" alignment="left" translatesAutoresizingMaskIntoConstraints="NO" id="Xtm-cF-96x">
+                                        <rect key="frame" x="-2" y="-2" width="42" height="25"/>
+                                        <connections>
+                                            <action selector="includeAppBannerInClipsSwitchAction:" target="CaZ-mY-PLo" id="x48-78-Rag"/>
+                                        </connections>
+                                    </switch>
+                                    <textField toolTip="Skip back or forward in a video by 30 seconds instead of 15." focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="UIT-Jh-rd5">
+                                        <rect key="frame" x="44" y="6" width="212" height="16"/>
+                                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Include app banner in shared clips" id="V8N-Tx-tVG">
+                                            <font key="font" metaFont="system"/>
+                                            <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                </subviews>
+                                <visibilityPriorities>
+                                    <integer value="1000"/>
+                                    <integer value="1000"/>
+                                </visibilityPriorities>
+                                <customSpacing>
+                                    <real value="3.4028234663852886e+38"/>
+                                    <real value="3.4028234663852886e+38"/>
+                                </customSpacing>
+                            </stackView>
+                            <popUpButton verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Unv-Ws-TBT">
+                                <rect key="frame" x="450" y="320" width="112" height="25"/>
+                                <popUpButtonCell key="cell" type="push" title="5 Seconds" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="uTG-cp-cNh" id="zE2-Mi-ScL">
+                                    <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="menu"/>
+                                    <menu key="menu" id="Idj-tl-dTs">
+                                        <items>
+                                            <menuItem title="5 Seconds" state="on" id="uTG-cp-cNh"/>
+                                            <menuItem title="10 Seconds" id="aRY-N0-YJL"/>
+                                            <menuItem title="15 Seconds" id="UXA-ai-q90"/>
+                                            <menuItem title="30 Seconds" id="j8f-rn-bqD"/>
+                                        </items>
+                                    </menu>
+                                </popUpButtonCell>
+                                <connections>
+                                    <action selector="skipBackAndForwardDurationChangedAction:" target="CaZ-mY-PLo" id="58p-fI-9ek"/>
+                                </connections>
+                            </popUpButton>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="Unv-Ws-TBT" firstAttribute="centerY" secondItem="UoG-II-Wca" secondAttribute="centerY" id="7VC-Dy-eco"/>
+                            <constraint firstItem="Unv-Ws-TBT" firstAttribute="leading" secondItem="CYB-Js-nMq" secondAttribute="trailing" constant="8" symbolic="YES" id="Ki0-Iw-cYW"/>
+                            <constraint firstAttribute="trailing" secondItem="4tF-Jf-uRi" secondAttribute="trailing" id="KpR-vb-ubQ"/>
+                            <constraint firstItem="EB1-cz-f3w" firstAttribute="top" secondItem="5hl-wi-FfU" secondAttribute="top" constant="22" placeholder="YES" id="L10-pu-XBx"/>
+                            <constraint firstItem="4tF-Jf-uRi" firstAttribute="leading" secondItem="5hl-wi-FfU" secondAttribute="leading" constant="39" id="R85-Mx-vUo"/>
+                            <constraint firstItem="CYB-Js-nMq" firstAttribute="top" secondItem="jzw-u5-Zjs" secondAttribute="bottom" constant="19" id="Y9R-1o-KAR"/>
+                            <constraint firstItem="MB9-co-AOw" firstAttribute="top" secondItem="4tF-Jf-uRi" secondAttribute="bottom" constant="19" id="gXK-Yz-Lbr"/>
+                            <constraint firstItem="jzw-u5-Zjs" firstAttribute="leading" secondItem="5hl-wi-FfU" secondAttribute="leading" constant="39" id="hca-zI-uZm"/>
+                            <constraint firstAttribute="trailing" secondItem="jzw-u5-Zjs" secondAttribute="trailing" id="iiG-rP-bbp"/>
+                            <constraint firstItem="CYB-Js-nMq" firstAttribute="leading" secondItem="EB1-cz-f3w" secondAttribute="leading" id="jAY-zo-JUW"/>
+                            <constraint firstItem="EB1-cz-f3w" firstAttribute="leading" secondItem="5hl-wi-FfU" secondAttribute="leading" constant="242" id="jit-Cb-SsI"/>
+                            <constraint firstItem="4tF-Jf-uRi" firstAttribute="top" secondItem="UoG-II-Wca" secondAttribute="bottom" constant="19" id="nhW-nS-a5w"/>
+                            <constraint firstItem="CYB-Js-nMq" firstAttribute="leading" secondItem="MB9-co-AOw" secondAttribute="leading" id="thq-6a-ufG"/>
+                            <constraint firstItem="jzw-u5-Zjs" firstAttribute="top" secondItem="EB1-cz-f3w" secondAttribute="bottom" constant="19" id="tlk-AD-sax"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="includeAppBannerInClipsSwitch" destination="Xtm-cF-96x" id="TMN-ja-MJe"/>
+                        <outlet property="skipDurationDropDownMenu" destination="zE2-Mi-ScL" id="vyQ-V1-Ryf"/>
+                        <outlet property="skipIntroStackView" destination="EB1-cz-f3w" id="dKH-G5-mrm"/>
+                        <outlet property="skipIntroSwitch" destination="yfb-Pt-KGS" id="ZvD-Nu-XWb"/>
+                    </connections>
+                </viewController>
+                <customObject id="pvc-br-Ach" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="742" y="224.5"/>
+        </scene>
+    </scenes>
+</document>
